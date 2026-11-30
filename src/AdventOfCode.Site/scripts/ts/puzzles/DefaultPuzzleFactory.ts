@@ -12,6 +12,7 @@ import { PuzzleFactory2022 } from './2022/PuzzleFactory2022';
 import { PuzzleFactory2023 } from './2023/PuzzleFactory2023';
 import { PuzzleFactory2024 } from './2024/PuzzleFactory2024';
 import { PuzzleFactory2025 } from './2025/PuzzleFactory2025';
+import { PuzzleFactory2026 } from './2026/PuzzleFactory2026';
 import { Puzzle, PuzzleFactory } from './index';
 
 export class DefaultPuzzleFactory implements PuzzleFactory {
@@ -51,6 +52,9 @@ export class DefaultPuzzleFactory implements PuzzleFactory {
                 break;
             case 2025:
                 factory = new PuzzleFactory2025();
+                break;
+            case 2026:
+                factory = new PuzzleFactory2026();
                 break;
             default:
                 return null;

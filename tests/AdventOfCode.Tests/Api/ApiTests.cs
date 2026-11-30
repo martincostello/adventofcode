@@ -243,6 +243,18 @@ public class ApiTests(HttpServerFixture fixture, ITestOutputHelper outputHelper)
     [TooSlowPuzzleData(2025, 10, 524, Puzzle.Unsolved)]
     [TooSlowPuzzleData(2025, 11, 788, Puzzle.Unsolved)]
     [PuzzleData(2025, 12, 536)]
+    [UnsolvedPuzzleData(2026, 1, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 2, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 3, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 4, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 5, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 6, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 7, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 8, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 9, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 10, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 11, Puzzle.Unsolved)]
+    [UnsolvedPuzzleData(2026, 12, Puzzle.Unsolved)]
     public async Task Can_Solve_Puzzle(int year, int day, PuzzleDataAttribute testCase)
     {
         // Arrange
