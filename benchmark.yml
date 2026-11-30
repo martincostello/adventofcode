@@ -45,6 +45,9 @@ benchmarks:
   microbenchmarks-2025:
     description: Microbenchmarks for 2025
     arguments: --config ./crank.yml --scenario microbenchmarks --variable filterArg=*2025*
+  microbenchmarks-2026:
+    description: Microbenchmarks for 2026
+    arguments: --config ./crank.yml --scenario microbenchmarks --variable filterArg=*2026*
   root:
     description: Root
     arguments: --config ./crank.yml --scenario root
