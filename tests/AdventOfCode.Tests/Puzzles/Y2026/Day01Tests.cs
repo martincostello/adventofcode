@@ -35,10 +35,11 @@ public sealed class Day01Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
         ];
 
         // Act
-        int actual = Day01.Solve(values);
+        (int actualMaximum, int actualMinimum) = Day01.Solve(values);
 
         // Assert
-        actual.ShouldBe(186276);
+        actualMaximum.ShouldBe(186276);
+        actualMinimum.ShouldBe(193050);
     }
 
     [Fact]
@@ -49,6 +50,7 @@ public sealed class Day01Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
 
         // Assert
         puzzle.ShouldNotBeNull();
-        puzzle.Solution.ShouldBe(225441216);
+        puzzle.Solution1.ShouldBe(225441216);
+        puzzle.Solution2.ShouldBe(62025920);
     }
 }
