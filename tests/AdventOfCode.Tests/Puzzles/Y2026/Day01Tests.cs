@@ -11,17 +11,38 @@ public sealed class Day01Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
         // Arrange
         string[] values =
         [
-            "_",
+            "57",
+            "57",
+            "55",
+            "57",
+            "76",
+            "78",
+            "57",
+            "45",
+            "43",
+            "78",
+            "43",
+            "76",
+            "43",
+            "78",
+            "57",
+            "45",
+            "57",
+            "76",
+            "43",
+            "43",
+            "76",
         ];
 
         // Act
-        int actual = Day01.Solve(values);
+        (int actualMaximum, int actualMinimum) = Day01.Solve(values);
 
         // Assert
-        actual.ShouldBe(Puzzle.Unsolved);
+        actualMaximum.ShouldBe(186276);
+        actualMinimum.ShouldBe(193050);
     }
 
-    [Fact(Skip = "Not implemented.")]
+    [Fact]
     public async Task Y2026_Day01_Solve_Returns_Correct_Solution()
     {
         // Act
@@ -29,6 +50,7 @@ public sealed class Day01Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
 
         // Assert
         puzzle.ShouldNotBeNull();
-        puzzle.Solution.ShouldBe(Puzzle.Unsolved);
+        puzzle.Solution1.ShouldBe(225441216);
+        puzzle.Solution2.ShouldBe(62025920);
     }
 }

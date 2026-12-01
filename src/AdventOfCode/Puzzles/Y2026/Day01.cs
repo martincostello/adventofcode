@@ -6,14 +6,9 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 /// <summary>
 /// A class representing the puzzle for <c>https://adventofcode.com/2026/day/1</c>. This class cannot be inherited.
 /// </summary>
-[Puzzle(2026, 1, "", RequiresData = true, IsHidden = true, Unsolved = true)]
-public sealed class Day01 : Puzzle
+[Puzzle(2026, 1, "Dusty Shed", RequiresData = true)]
+public sealed class Day01 : Puzzle<int, int>
 {
-    /// <summary>
-    /// Gets the solution.
-    /// </summary>
-    public int Solution { get; private set; }
-
     /// <summary>
     /// Solves the puzzle.
     /// </summary>
@@ -21,10 +16,24 @@ public sealed class Day01 : Puzzle
     /// <returns>
     /// The solution.
     /// </returns>
-    public static int Solve(IReadOnlyList<string> values)
+    public static (int Maximum, int Minimum) Solve(IReadOnlyList<string> values)
     {
         ArgumentNullException.ThrowIfNull(values);
-        return Unsolved;
+
+        string[] sequence =
+        [
+            .. values
+                .CountBy((p) => p)
+                .OrderByDescending((p) => p.Value)
+                .Select((p) => p.Key),
+        ];
+
+        int maximum = sequence[..3].Aggregate(1, Accumulate);
+        int minimum = sequence[^3..].Aggregate(1, Accumulate);
+
+        return (maximum, minimum);
+
+        static int Accumulate(int product, string next) => product * Parse<int>(next);
     }
 
     /// <inheritdoc />
@@ -34,13 +43,14 @@ public sealed class Day01 : Puzzle
 
         var values = await ReadResourceAsLinesAsync(cancellationToken);
 
-        Solution = Solve(values);
+        (Solution1, Solution2) = Solve(values);
 
         if (Verbose)
         {
-            Logger.WriteLine("The solution is {0}.", Solution);
+            Logger.WriteLine("The product of the three IDs which appear most often is {0}.", Solution1);
+            Logger.WriteLine("The product of the three IDs which appear least often is {0}.", Solution2);
         }
 
-        return PuzzleResult.Create(Solution);
+        return PuzzleResult.Create(Solution1, Solution2);
     }
 }

@@ -1,4 +1,4 @@
-// Copyright (c) Martin Costello, 2015. All rights reserved.
+﻿// Copyright (c) Martin Costello, 2015. All rights reserved.
 // Licensed under the Apache 2.0 license. See the LICENSE file in the project root for full license information.
 
 namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
@@ -7,13 +7,8 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 /// A class representing the puzzle for <c>https://adventofcode.com/2026/day/3</c>. This class cannot be inherited.
 /// </summary>
 [Puzzle(2026, 3, "", RequiresData = true, IsHidden = true, Unsolved = true)]
-public sealed class Day03 : Puzzle
+public sealed class Day03 : Puzzle<int>
 {
-    /// <summary>
-    /// Gets the solution.
-    /// </summary>
-    public int Solution { get; private set; }
-
     /// <summary>
     /// Solves the puzzle.
     /// </summary>
