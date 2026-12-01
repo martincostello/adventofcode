@@ -6,14 +6,9 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 /// <summary>
 /// A class representing the puzzle for <c>https://adventofcode.com/2026/day/1</c>. This class cannot be inherited.
 /// </summary>
-[Puzzle(2026, 1, "", RequiresData = true, IsHidden = true, Unsolved = true)]
-public sealed class Day01 : Puzzle
+[Puzzle(2026, 1, "Dusty Shed", RequiresData = true)]
+public sealed class Day01 : Puzzle<int>
 {
-    /// <summary>
-    /// Gets the solution.
-    /// </summary>
-    public int Solution { get; private set; }
-
     /// <summary>
     /// Solves the puzzle.
     /// </summary>
@@ -24,7 +19,13 @@ public sealed class Day01 : Puzzle
     public static int Solve(IReadOnlyList<string> values)
     {
         ArgumentNullException.ThrowIfNull(values);
-        return Unsolved;
+
+        return values
+            .CountBy((p) => p)
+            .OrderByDescending((p) => p.Value)
+            .Take(3)
+            .Select((p) => p.Key)
+            .Aggregate(1, (product, next) => product * Parse<int>(next));
     }
 
     /// <inheritdoc />
