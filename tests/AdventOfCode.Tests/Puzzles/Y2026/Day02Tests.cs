@@ -6,14 +6,18 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 public sealed class Day02Tests(ITestOutputHelper outputHelper) : PuzzleTest(outputHelper)
 {
     [Theory]
-    [InlineData("obbvb", 16)]
-    [InlineData("roygbv", 11)]
-    [InlineData("vbgyor", 30)]
-    [InlineData("vvvvvv", 35)]
-    public void Y2026_Day02_Solve_Returns_Correct_Value(string program, int expected)
+    [InlineData("obbvb", false, 16)]
+    [InlineData("roygbv", false, 11)]
+    [InlineData("vbgyor", false, 30)]
+    [InlineData("vvvvvv", false, 35)]
+    [InlineData("rybryb", true, 32)]
+    [InlineData("vrvbvg", true, 33)]
+    [InlineData("groovyyoyo", true, 55)]
+    [InlineData("roygbvroygbvroygbv", true, 103)]
+    public void Y2026_Day02_Solve_Returns_Correct_Value(string program, bool maximize, int expected)
     {
         // Act
-        int actual = Day02.Solve(program);
+        int actual = Day02.Solve(program, maximize);
 
         // Assert
         actual.ShouldBe(expected);
@@ -27,6 +31,7 @@ public sealed class Day02Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
 
         // Assert
         puzzle.ShouldNotBeNull();
-        puzzle.Solution.ShouldBe(3604);
+        puzzle.Solution1.ShouldBe(3604);
+        puzzle.Solution2.ShouldBe(5965);
     }
 }
