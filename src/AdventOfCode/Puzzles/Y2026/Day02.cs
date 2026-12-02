@@ -6,20 +6,50 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 /// <summary>
 /// A class representing the puzzle for <c>https://adventofcode.com/2026/day/2</c>. This class cannot be inherited.
 /// </summary>
-[Puzzle(2026, 2, "", RequiresData = true, IsHidden = true, Unsolved = true)]
+[Puzzle(2026, 2, "Fulminating Farmland", RequiresData = true)]
 public sealed class Day02 : Puzzle<int>
 {
     /// <summary>
     /// Solves the puzzle.
     /// </summary>
-    /// <param name="values">The values to solve the puzzle from.</param>
+    /// <param name="program">The program to solve the puzzle from.</param>
     /// <returns>
     /// The solution.
     /// </returns>
-    public static int Solve(IReadOnlyList<string> values)
+    public static int Solve(ReadOnlySpan<char> program)
     {
-        ArgumentNullException.ThrowIfNull(values);
-        return Unsolved;
+        const string Waypoints = "roygbv";
+
+        int distance = 0;
+
+        for (int i = 0; i < program.Length; i++)
+        {
+            char current = Waypoints[distance % Waypoints.Length];
+            char next = program[i];
+
+            int delta = 0;
+
+            if (current != next)
+            {
+                int destination = Waypoints.IndexOf(next, StringComparison.Ordinal);
+
+                if (destination < 0)
+                {
+                    break;
+                }
+
+                delta = destination - Waypoints.IndexOf(current, StringComparison.Ordinal);
+            }
+
+            if (delta < 1)
+            {
+                delta += Waypoints.Length;
+            }
+
+            distance += delta;
+        }
+
+        return distance;
     }
 
     /// <inheritdoc />
@@ -27,13 +57,13 @@ public sealed class Day02 : Puzzle<int>
     {
         ArgumentNullException.ThrowIfNull(args);
 
-        var values = await ReadResourceAsLinesAsync(cancellationToken);
+        string program = await ReadResourceAsStringAsync(cancellationToken);
 
-        Solution = Solve(values);
+        Solution = Solve(program);
 
         if (Verbose)
         {
-            Logger.WriteLine("The solution is {0}.", Solution);
+            Logger.WriteLine("The program causes the robot to travel a distance of {0}.", Solution);
         }
 
         return PuzzleResult.Create(Solution);

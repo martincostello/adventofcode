@@ -5,23 +5,21 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 
 public sealed class Day02Tests(ITestOutputHelper outputHelper) : PuzzleTest(outputHelper)
 {
-    [Fact]
-    public void Y2026_Day02_Solve_Returns_Correct_Value()
+    [Theory]
+    [InlineData("obbvb", 16)]
+    [InlineData("roygbv", 11)]
+    [InlineData("vbgyor", 30)]
+    [InlineData("vvvvvv", 35)]
+    public void Y2026_Day02_Solve_Returns_Correct_Value(string program, int expected)
     {
-        // Arrange
-        string[] values =
-        [
-            "_",
-        ];
-
         // Act
-        int actual = Day02.Solve(values);
+        int actual = Day02.Solve(program);
 
         // Assert
-        actual.ShouldBe(Puzzle.Unsolved);
+        actual.ShouldBe(expected);
     }
 
-    [Fact(Skip = "Not implemented.")]
+    [Fact]
     public async Task Y2026_Day02_Solve_Returns_Correct_Solution()
     {
         // Act
@@ -29,6 +27,6 @@ public sealed class Day02Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
 
         // Assert
         puzzle.ShouldNotBeNull();
-        puzzle.Solution.ShouldBe(Puzzle.Unsolved);
+        puzzle.Solution.ShouldBe(3604);
     }
 }
