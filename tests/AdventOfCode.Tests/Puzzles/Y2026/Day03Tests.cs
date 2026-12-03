@@ -5,23 +5,28 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 
 public sealed class Day03Tests(ITestOutputHelper outputHelper) : PuzzleTest(outputHelper)
 {
-    [Fact]
-    public void Y2026_Day03_Solve_Returns_Correct_Value()
+    [Theory]
+    [InlineData(new string[] { "_" }, 0)]
+    [InlineData(new string[] { "#...#", ".....", ".....", ".....", "#...#" }, 1)]
+    [InlineData(new string[] { ".#..#", ".....", ".....", ".#..#", "....." }, 1)]
+    [InlineData(new string[] { ".....", ".....", ".##..", ".##..", "....." }, 1)]
+    [InlineData(new string[] { "#.###", ".##.#", "##.##", ".#.#.", ".##.#" }, 1)]
+    [InlineData(new string[] { "#..#", ".##.", ".##.", "#..#" }, 2)]
+    [InlineData(new string[] { "#...#", ".....", "..#.#", ".....", "#.#.#" }, 2)]
+    [InlineData(new string[] { "#...#..", ".......", "..#...#", ".......", "#...#..", ".......", "..#...#" }, 2)]
+    [InlineData(new string[] { ".##..", ".##.#", ".....", "#.##.", "..##." }, 2)]
+    [InlineData(new string[] { "#.#.#", ".....", "#.#.#", ".....", "#.#.#" }, 5)]
+    [InlineData(new string[] { "#####", "#####", "#####", "#####", "#####" }, 30)]
+    public void Y2026_Day03_Solve_Returns_Correct_Value(string[] map, int expected)
     {
-        // Arrange
-        string[] values =
-        [
-            "_",
-        ];
-
         // Act
-        int actual = Day03.Solve(values);
+        int actual = Day03.Solve(map);
 
         // Assert
-        actual.ShouldBe(Puzzle.Unsolved);
+        actual.ShouldBe(expected);
     }
 
-    [Fact(Skip = "Not implemented.")]
+    [Fact]
     public async Task Y2026_Day03_Solve_Returns_Correct_Solution()
     {
         // Act
@@ -29,6 +34,6 @@ public sealed class Day03Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
 
         // Assert
         puzzle.ShouldNotBeNull();
-        puzzle.Solution.ShouldBe(Puzzle.Unsolved);
+        puzzle.Solution.ShouldBe(318);
     }
 }
