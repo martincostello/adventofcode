@@ -5,23 +5,38 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 
 public sealed class Day03Tests(ITestOutputHelper outputHelper) : PuzzleTest(outputHelper)
 {
-    [Fact]
-    public void Y2026_Day03_Solve_Returns_Correct_Value()
+    [Theory]
+    [InlineData(new string[] { "_" }, false, 0)]
+    [InlineData(new string[] { "#...#", ".....", ".....", ".....", "#...#" }, false, 1)]
+    [InlineData(new string[] { ".#..#", ".....", ".....", ".#..#", "....." }, false, 1)]
+    [InlineData(new string[] { ".....", ".....", ".##..", ".##..", "....." }, false, 1)]
+    [InlineData(new string[] { "#.###", ".##.#", "##.##", ".#.#.", ".##.#" }, false, 1)]
+    [InlineData(new string[] { "#..#", ".##.", ".##.", "#..#" }, false, 2)]
+    [InlineData(new string[] { "#...#", ".....", "..#.#", ".....", "#.#.#" }, false, 2)]
+    [InlineData(new string[] { "#...#..", ".......", "..#...#", ".......", "#...#..", ".......", "..#...#" }, false, 2)]
+    [InlineData(new string[] { ".##..", ".##.#", ".....", "#.##.", "..##." }, false, 2)]
+    [InlineData(new string[] { "#.#.#", ".....", "#.#.#", ".....", "#.#.#" }, false, 5)]
+    [InlineData(new string[] { "#####", "#####", "#####", "#####", "#####" }, false, 30)]
+    [InlineData(new string[] { "#...#", ".....", ".....", ".....", "#...#" }, true, 1)]
+    [InlineData(new string[] { ".#...", "....#", ".....", "#....", "...#." }, true, 1)]
+    [InlineData(new string[] { "..#..", ".....", "#...#", ".....", "..#.." }, true, 1)]
+    [InlineData(new string[] { "....#..", ".......", "#......", ".......", "......#", ".......", "..#...." }, true, 1)]
+    [InlineData(new string[] { "#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#" }, true, 6)]
+    [InlineData(new string[] { "..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#.." }, true, 6)]
+    [InlineData(new string[] { "#.###", ".##.#", "##.##", ".#.#.", ".##.#" }, true, 5)]
+    [InlineData(new string[] { "#######", "#######", "#######", "#######", "#######", "#######", "#######" }, true, 196)]
+    public void Y2026_Day03_Solve_Returns_Correct_Value(string[] map, bool allowRotation, int expected)
     {
-        // Arrange
-        string[] values =
-        [
-            "_",
-        ];
+        Assert.SkipWhen(allowRotation, "Part 2 is not yet implemented.");
 
         // Act
-        int actual = Day03.Solve(values);
+        int actual = Day03.Solve(map, allowRotation);
 
         // Assert
-        actual.ShouldBe(Puzzle.Unsolved);
+        actual.ShouldBe(expected);
     }
 
-    [Fact(Skip = "Not implemented.")]
+    [Fact]
     public async Task Y2026_Day03_Solve_Returns_Correct_Solution()
     {
         // Act
@@ -29,6 +44,7 @@ public sealed class Day03Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
 
         // Assert
         puzzle.ShouldNotBeNull();
-        puzzle.Solution.ShouldBe(Puzzle.Unsolved);
+        puzzle.Solution1.ShouldBe(318);
+        puzzle.Solution2.ShouldBe(Puzzle.Unsolved);
     }
 }
