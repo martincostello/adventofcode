@@ -7,16 +7,17 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 /// A class representing the puzzle for <c>https://adventofcode.com/2026/day/5</c>. This class cannot be inherited.
 /// </summary>
 [Puzzle(2026, 5, "Rhythmic Factory", RequiresData = true)]
-public sealed class Day05 : Puzzle<int>
+public sealed class Day05 : Puzzle<int, int>
 {
     /// <summary>
     /// Solves the puzzle.
     /// </summary>
     /// <param name="buttons">The button values to solve the puzzle from.</param>
+    /// <param name="maxPresses">The maximum number of button presses.</param>
     /// <returns>
     /// The solution.
     /// </returns>
-    public static int Solve(string buttons)
+    public static int Solve(string buttons, int maxPresses)
     {
         ArgumentNullException.ThrowIfNull(buttons);
 
@@ -76,20 +77,25 @@ public sealed class Day05 : Puzzle<int>
         }
 
         var values = new HashSet<int>() { 0 };
+        var queue = new Queue<(int Value, int Presses)>();
+        queue.Enqueue((0, 0));
 
-        foreach (var first in firsts)
+        while (queue.TryDequeue(out var state))
         {
-            int value = first(0);
-            values.Add(value);
-
-            foreach (var permutation in Maths.GetCombinations(transforms, 2))
+            if (state.Presses >= maxPresses)
             {
-                int next = value;
+                continue;
+            }
 
-                foreach (var transform in permutation)
+            var buttonsToTry = state.Presses == 0 ? firsts : transforms;
+
+            foreach (var transform in buttonsToTry)
+            {
+                int next = transform(state.Value);
+
+                if (next != state.Value && values.Add(next))
                 {
-                    next = transform(next);
-                    values.Add(next);
+                    queue.Enqueue((next, state.Presses + 1));
                 }
             }
         }
@@ -104,34 +110,38 @@ public sealed class Day05 : Puzzle<int>
 
         string buttons = await ReadResourceAsStringAsync(cancellationToken);
 
-        Solution = Solve(buttons);
+        Solution1 = Solve(buttons, maxPresses: 3);
+        Solution2 = Solve(buttons, maxPresses: int.MaxValue);
 
         if (Verbose)
         {
-            Logger.WriteLine("The sum of every number reachable in at most three button presses is {0}.", Solution);
+            Logger.WriteLine("The sum of every number reachable in at most three button presses is {0}.", Solution1);
+            Logger.WriteLine("The sum of every number reachable with any number of button presses is {0}.", Solution2);
         }
 
-        return PuzzleResult.Create(Solution);
+        return PuzzleResult.Create(Solution1, Solution2);
     }
+
+    private static int Safety(int before, int after) => after > 9999 ? before : after;
 
     private static class OctalButton
     {
-        public static int Press(int input) => Parse<int>(Convert.ToString(input, 8));
+        public static int Press(int input) => Safety(input, Parse<int>(Convert.ToString(input, 8)));
     }
 
     private sealed class DigitButton(int value)
     {
-        public int Press(int input) => (input * 10) + value;
+        public int Press(int input) => Safety(input, (input * 10) + value);
     }
 
     private sealed class DivideButton(int value)
     {
-        public int Press(int input) => input / value;
+        public int Press(int input) => Safety(input, input / value);
     }
 
     private sealed class MultiplyButton(int value)
     {
-        public int Press(int input) => input * value;
+        public int Press(int input) => Safety(input, input * value);
     }
 
     private sealed class SubstituteButton(char value, char replacement)
@@ -140,6 +150,6 @@ public sealed class Day05 : Puzzle<int>
 
         public char Replacement { get; } = replacement;
 
-        public int Press(int input) => Parse<int>(input.ToString(CultureInfo.InvariantCulture).Replace(Value, Replacement));
+        public int Press(int input) => Safety(input, Parse<int>(input.ToString(CultureInfo.InvariantCulture).Replace(Value, Replacement)));
     }
 }
