@@ -6,7 +6,7 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 /// <summary>
 /// A class representing the puzzle for <c>https://adventofcode.com/2026/day/3</c>. This class cannot be inherited.
 /// </summary>
-[Puzzle(2026, 3, "Foggy Forest", RequiresData = true, Unsolved = true)]
+[Puzzle(2026, 3, "Foggy Forest", RequiresData = true)]
 public sealed class Day03 : Puzzle<int, int>
 {
     /// <summary>
