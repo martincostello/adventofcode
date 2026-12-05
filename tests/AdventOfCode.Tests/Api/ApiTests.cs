@@ -247,7 +247,7 @@ public class ApiTests(HttpServerFixture fixture, ITestOutputHelper outputHelper)
     [PuzzleData(2026, 2, 3604, 5965)]
     [PuzzleData(2026, 3, 318, 1284)]
     [UnsolvedPuzzleData(2026, 4, Puzzle.Unsolved)]
-    [UnsolvedPuzzleData(2026, 5, Puzzle.Unsolved)]
+    [PuzzleData(2026, 5, 21660)]
     [UnsolvedPuzzleData(2026, 6, Puzzle.Unsolved)]
     [UnsolvedPuzzleData(2026, 7, Puzzle.Unsolved)]
     [UnsolvedPuzzleData(2026, 8, Puzzle.Unsolved)]

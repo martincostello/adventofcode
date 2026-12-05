@@ -9,19 +9,16 @@ public sealed class Day05Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
     public void Y2026_Day05_Solve_Returns_Correct_Value()
     {
         // Arrange
-        string[] values =
-        [
-            "_",
-        ];
+        string buttons = "[9] [*9] [/2] [1->9] [oct] [bksp]";
 
         // Act
-        int actual = Day05.Solve(values);
+        int actual = Day05.Solve(buttons);
 
         // Assert
-        actual.ShouldBe(Puzzle.Unsolved);
+        actual.ShouldBe(4268);
     }
 
-    [Fact(Skip = "Not implemented.")]
+    [Fact]
     public async Task Y2026_Day05_Solve_Returns_Correct_Solution()
     {
         // Act
@@ -29,6 +26,6 @@ public sealed class Day05Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
 
         // Assert
         puzzle.ShouldNotBeNull();
-        puzzle.Solution.ShouldBe(Puzzle.Unsolved);
+        puzzle.Solution.ShouldBe(21660);
     }
 }
