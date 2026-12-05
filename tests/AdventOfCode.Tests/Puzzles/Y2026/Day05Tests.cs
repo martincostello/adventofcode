@@ -5,23 +5,22 @@ namespace MartinCostello.AdventOfCode.Puzzles.Y2026;
 
 public sealed class Day05Tests(ITestOutputHelper outputHelper) : PuzzleTest(outputHelper)
 {
-    [Fact]
-    public void Y2026_Day05_Solve_Returns_Correct_Value()
+    [Theory]
+    [InlineData(3, 4268)]
+    [InlineData(int.MaxValue, 35332647)]
+    public void Y2026_Day05_Solve_Returns_Correct_Value(int maxPresses, int expected)
     {
         // Arrange
-        string[] values =
-        [
-            "_",
-        ];
+        string buttons = "[9] [*9] [/2] [1->9] [oct] [bksp]";
 
         // Act
-        int actual = Day05.Solve(values);
+        int actual = Day05.Solve(buttons, maxPresses);
 
         // Assert
-        actual.ShouldBe(Puzzle.Unsolved);
+        actual.ShouldBe(expected);
     }
 
-    [Fact(Skip = "Not implemented.")]
+    [Fact]
     public async Task Y2026_Day05_Solve_Returns_Correct_Solution()
     {
         // Act
@@ -29,6 +28,7 @@ public sealed class Day05Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
 
         // Assert
         puzzle.ShouldNotBeNull();
-        puzzle.Solution.ShouldBe(Puzzle.Unsolved);
+        puzzle.Solution1.ShouldBe(21660);
+        puzzle.Solution2.ShouldBe(41762945);
     }
 }

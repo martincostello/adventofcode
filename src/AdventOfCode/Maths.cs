@@ -157,6 +157,42 @@ internal static class Maths
     }
 
     /// <summary>
+    /// Returns all the combinations of the specified collection of values.
+    /// </summary>
+    /// <typeparam name="T">The type of the values.</typeparam>
+    /// <param name="collection">The collection to get the combinations of.</param>
+    /// <returns>
+    /// An <see cref="IEnumerable{T}"/> that returns the combinations of <paramref name="collection"/>.
+    /// </returns>
+    internal static IEnumerable<IEnumerable<T>> GetCombinations<T>(ICollection<T> collection)
+        => GetCombinations(collection, collection.Count);
+
+    /// <summary>
+    /// Returns all the combinations of the specified collection of values.
+    /// </summary>
+    /// <typeparam name="T">The type of the values.</typeparam>
+    /// <param name="collection">The collection to get the combinations of.</param>
+    /// <param name="count">The number of items to calculate the combinations from.</param>
+    /// <returns>
+    /// An <see cref="IEnumerable{T}"/> that returns the combinations of <paramref name="collection"/>.
+    /// </returns>
+    internal static IEnumerable<IEnumerable<T>> GetCombinations<T>(IEnumerable<T> collection, int count)
+    {
+        if (count < 1)
+        {
+            return [[]];
+        }
+
+        if (count == 1)
+        {
+            return collection.Select((p) => new[] { p });
+        }
+
+        return GetCombinations(collection, count - 1)
+            .SelectMany((p) => collection, (set, value) => set.Append(value));
+    }
+
+    /// <summary>
     /// Returns the combinations of values that add up to the specified total.
     /// </summary>
     /// <typeparam name="TTotal">The type of the total.</typeparam>
