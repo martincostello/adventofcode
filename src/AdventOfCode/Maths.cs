@@ -178,6 +178,11 @@ internal static class Maths
     /// </returns>
     internal static IEnumerable<IEnumerable<T>> GetCombinations<T>(IEnumerable<T> collection, int count)
     {
+        if (count < 1)
+        {
+            return [[]];
+        }
+
         if (count == 1)
         {
             return collection.Select((p) => new[] { p });
