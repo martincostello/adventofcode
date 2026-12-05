@@ -25,35 +25,33 @@ public sealed class Day03 : Puzzle<int, int>
 
         int squares = 0;
 
-        if (allowRotation)
+        bool IsTree(int x, int y) =>
+            y >= 0 && y < values.Count &&
+            x >= 0 && x < values[y].Length &&
+            values[y][x] is Tree;
+
+        for (int y = 0; y < values.Count; y++)
         {
-            // TODO Implement rotation through 90 degrees and check for squares
-            // in all orientations for a given length of the square's sides.
-            return Unsolved;
-        }
-        else
-        {
-            for (int y = 0; y < values.Count; y++)
+            for (int x = 0; x < values[y].Length; x++)
             {
-                string top = values[y];
-
-                for (int x = 0; x < top.Length; x++)
+                if (values[y][x] is not Tree)
                 {
-                    if (top[x] is Tree)
+                    continue;
+                }
+
+                for (int delta = 1; delta < values.Count - y; delta++)
+                {
+                    int rotationCount = allowRotation ? delta : 1;
+
+                    for (int b = 0; b < rotationCount; b++)
                     {
-                        int limit = Math.Max(0, Math.Min(top.Length - x, values.Count - y));
+                        int a = delta - b;
 
-                        for (int delta = 1; delta < limit; delta++)
+                        if (IsTree(x + a, y + b) &&
+                            IsTree(x - b, y + a) &&
+                            IsTree(x + a - b, y + delta))
                         {
-                            if (top[x + delta] is Tree)
-                            {
-                                string bottom = values[y + delta];
-
-                                if (bottom[x] is Tree && bottom[x + delta] is Tree)
-                                {
-                                    squares++;
-                                }
-                            }
+                            squares++;
                         }
                     }
                 }

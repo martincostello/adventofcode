@@ -27,8 +27,6 @@ public sealed class Day03Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
     [InlineData(new string[] { "#######", "#######", "#######", "#######", "#######", "#######", "#######" }, true, 196)]
     public void Y2026_Day03_Solve_Returns_Correct_Value(string[] map, bool allowRotation, int expected)
     {
-        Assert.SkipWhen(allowRotation, "Part 2 is not yet implemented.");
-
         // Act
         int actual = Day03.Solve(map, allowRotation);
 
@@ -45,6 +43,6 @@ public sealed class Day03Tests(ITestOutputHelper outputHelper) : PuzzleTest(outp
         // Assert
         puzzle.ShouldNotBeNull();
         puzzle.Solution1.ShouldBe(318);
-        puzzle.Solution2.ShouldBe(Puzzle.Unsolved);
+        puzzle.Solution2.ShouldBe(1284);
     }
 }
