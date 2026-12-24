@@ -23,7 +23,7 @@ workflows:
         - 'aws-actions/configure-aws-credentials@v6.3.3'
         - 'azure/login@v3.1.1'
         - 'azure/webapps-deploy@v3.0.8'
-        - 'codecov/codecov-action@v7.1.1'
+        - 'codecov/codecov-action@v7.2.0'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.7'
@@ -143,9 +143,9 @@ dependencies:
         commit: 'sha1-02a81bead70021f5284939794bcec79c271ab383'
         owner_id: 6844498
         repo_id: 206312133
-    'codecov/codecov-action@v7.1.1':
-        ref: 'v7.1.1'
-        commit: 'sha1-303a32d7a59b442fa8d48b6a1cc6825c09c847a5'
+    'codecov/codecov-action@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-84b928902c8a96b3233d9019a0c1384c2a593d32'
         owner_id: 8226205
         repo_id: 200299178
         uses:

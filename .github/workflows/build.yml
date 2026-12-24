@@ -240,7 +240,7 @@ jobs:
         npm run all
 
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v7.1.1
+      uses: codecov/codecov-action@v7.2.0
 
   deploy-production:
     if: github.event.repository.fork == false && github.ref_name == github.event.repository.default_branch
